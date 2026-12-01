@@ -4,6 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+
 @Component
 public class CommandHandler {
 
@@ -25,7 +28,13 @@ public class CommandHandler {
         try {
             String key = command[1];
             String value = command[2];
-            return store.set(key, value);
+            int pxFlag = Arrays.stream(command).toList().indexOf("px");
+            if(pxFlag > -1){
+                int delta = Integer.parseInt(command[pxFlag + 1]);
+                return store.set(key, value, delta);
+            }else {
+                return store.set(key, value);
+            }
         }catch (Exception e){
             return "$-1\r\n";
         }
