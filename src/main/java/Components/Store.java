@@ -1,3 +1,4 @@
+
 package Components;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,33 +16,43 @@ public class Store {
     @Autowired
     public RespSerializer respSerializer;
 
-    public Store(){
+    public Store() {
         map = new ConcurrentHashMap<>();
     }
 
-    public Set<String> getKeys(){
+    public Set<String> getKeys() {
         return map.keySet();
     }
 
-    public String set(String key, String val){
+    public String set(String key, String val) {
         try {
-            Value value = new Value(val, LocalDateTime.now(), LocalDateTime.MAX);
+            Value value = new Value(
+                    val,
+                    LocalDateTime.now(),
+                    LocalDateTime.MAX
+            );
+
             map.put(key, value);
+
             return "+OK\r\n";
-        }catch (Exception e){
+
+        } catch (Exception e) {
             return "$-1\r\n";
         }
-
     }
 
-    public String get(String key){
+    public String get(String key) {
         try {
-            //Value value = new Value(val, LocalDateTime.now(), LocalDateTime.MAX);
             Value value = map.get(key);
+
+            if (value == null) {
+                return "$-1\r\n";
+            }
+
             return respSerializer.serializeBulkString(value.val);
-        }catch (Exception e){
+
+        } catch (Exception e) {
             return "$-1\r\n";
         }
-
     }
 }
