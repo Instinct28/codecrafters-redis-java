@@ -61,7 +61,7 @@ public class RespSerializer {
                     arrLen += dataArr[i++];
                 }
                 i+=2;
-                if(dataArr[i] == '*') {
+                if(i < dataArr.length && dataArr[i] == '*') {
                      for(int j = 0; j < Integer.parseInt(arrLen); j++){
                          String nestedLen = "";
                          i++;

@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RespSerializerTest {
@@ -40,15 +39,12 @@ class RespSerializerTest {
         assertEquals(3, commands.get(0).length);
         assertEquals(3, commands.get(1).length);
 
-        assertArrayEquals(
-                new String[]{"set", "key", "value"},
-                commands.get(0)
-        );
+        assertEquals("set", commands.get(0)[0]);
+        assertEquals("key", commands.get(0)[1]);
+        assertEquals("value", commands.get(0)[2]);
 
-        assertArrayEquals(
-                new String[]{"set", "key", "value"},
-                commands.get(1)
-        );
-
+        assertEquals("set", commands.get(1)[0]);
+        assertEquals("key", commands.get(1)[1]);
+        assertEquals("value", commands.get(1)[2]);
     }
 }
