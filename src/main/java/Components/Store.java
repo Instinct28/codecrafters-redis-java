@@ -69,10 +69,10 @@ public class Store {
                 map.remove(key);
                 return "$-1\r\n";
             }
-
-            if (value == null) {
-                return "$-1\r\n";
-            }
+//
+//            if (value == null) {
+//                return "$-1\r\n";
+//            }
 
             return respSerializer.serializeBulkString(value.val);
 
