@@ -9,8 +9,7 @@ public class CommandHandler {
     }
 
     public String echo(String[] command){
-        int len = command[1].length();
-        return "$" + len + "\r\n" + command[1] + "\r\n";
+        return "$" + command[1].length() + "\r\n" + command[1] + "\r\n";
     }
 
     public String set(String[] command){
