@@ -65,14 +65,15 @@ public class Store {
         try {
             LocalDateTime now = LocalDateTime.now();
             Value value = map.get(key);
+
+            if (value == null) {
+                return "$-1\r\n";
+            }
+
             if(value.expiry.isBefore(now)){
                 map.remove(key);
                 return "$-1\r\n";
             }
-//
-//            if (value == null) {
-//                return "$-1\r\n";
-//            }
 
             return respSerializer.serializeBulkString(value.val);
 
