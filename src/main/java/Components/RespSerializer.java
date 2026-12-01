@@ -62,7 +62,7 @@ public class RespSerializer {
                 }
                 i+=2;
                 if(dataArr[i] == '*') {
-                     for(int j = 0; j < Integer.parseInt(arrLen); i++){
+                     for(int j = 0; j < Integer.parseInt(arrLen); j++){
                          String nestedLen = "";
                          i++;
                          while(i < dataArr.length && Character.isDigit(dataArr[i])){

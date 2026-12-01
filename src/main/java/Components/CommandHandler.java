@@ -14,6 +14,6 @@ public class CommandHandler {
     }
 
     public String set(String[] command){
-
+        return "";
     }
 }
