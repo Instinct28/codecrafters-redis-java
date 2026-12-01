@@ -11,13 +11,13 @@ class RespSerializerTest {
     private final RespSerializer respSerializer = new RespSerializer();
 
     @Test
-    public void testDeserializePing(){
+    public void testDeserializePing() {
         String ping = "*1\r\n$4\r\nPING\r\n";
         List<String[]> commands = respSerializer.deseralize(ping.getBytes(StandardCharsets.UTF_8));
 
-        for(String[] str : commands){
-            for(String s : str){
-                System.out.println(s+ " ");
+        for (String[] str : commands) {
+            for (String s : str) {
+                System.out.println(s + " ");
             }
         }
         assertEquals(1, commands.size());
@@ -63,5 +63,6 @@ class RespSerializerTest {
         assertEquals("key", commands.get(1)[1]);
         assertEquals("value", commands.get(1)[2]);
     }
+
 
 }
