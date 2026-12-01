@@ -1,18 +1,42 @@
 package Components;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.Assert;
 
 @Component
 public class CommandHandler {
+
+    @Autowired
+    public RespSerializer respSerializer;
+
+    @Autowired
+    public Store store;
+
     public String ping(String[] command){
         return "+PONG\r\n";
     }
 
     public String echo(String[] command){
-        return "$" + command[1].length() + "\r\n" + command[1] + "\r\n";
+        return respSerializer.serializeBulkString(command[1]);
     }
 
     public String set(String[] command){
-        return "";
+        try {
+            String key = command[1];
+            String value = command[2];
+            return store.set(key, value);
+        }catch (Exception e){
+            return "$-1\r\n";
+        }
+    }
+
+    public String get(String[] command){
+        try {
+            String key = "";
+            return store.get(key);
+        }catch (Exception e){
+            return "$-1\r\n";
+        }
     }
 }
