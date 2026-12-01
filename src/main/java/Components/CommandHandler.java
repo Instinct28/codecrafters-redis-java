@@ -28,7 +28,7 @@ public class CommandHandler {
         try {
             String key = command[1];
             String value = command[2];
-            int pxFlag = Arrays.stream(command).toList().indexOf("px");
+            int pxFlag = Arrays.stream(command).toList().indexOf("PX");
             if(pxFlag > -1){
                 int delta = Integer.parseInt(command[pxFlag + 1]);
                 return store.set(key, value, delta);
