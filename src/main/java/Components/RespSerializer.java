@@ -122,4 +122,9 @@ public class RespSerializer {
 
         return res;
     }
+
+    public String serializeBulkString(String s){
+        return "$" + s.length() + "\r\n" + s + "\r\n";
+    }
+
 }

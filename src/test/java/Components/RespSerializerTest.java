@@ -11,13 +11,13 @@ class RespSerializerTest {
     private final RespSerializer respSerializer = new RespSerializer();
 
     @Test
-    public void testDeserializePing() {
+    public void testDeserializePing(){
         String ping = "*1\r\n$4\r\nPING\r\n";
         List<String[]> commands = respSerializer.deseralize(ping.getBytes(StandardCharsets.UTF_8));
 
-        for (String[] str : commands) {
-            for (String s : str) {
-                System.out.println(s + " ");
+        for(String[] str : commands){
+            for(String s : str){
+                System.out.println(s+ " ");
             }
         }
         assertEquals(1, commands.size());
@@ -25,33 +25,17 @@ class RespSerializerTest {
         assertEquals("PING", commands.get(0)[0]);
     }
 
-
     @Test
-    public void testMultipleCommands() {
+    public void testMultipleCommands(){
+        String multipleCommands = "*2\r\n*3\r\n$3\r\nset\r\n$3\r\nkey\r\n$5\r\nvalue\r\n*3\r\n$3\r\nkey\r\n$5\r\nvalue\r\n";
+        List<String[]> commands = respSerializer.deseralize(multipleCommands.getBytes(StandardCharsets.UTF_8));
 
-        String multipleCommands =
-                "*2\r\n" +
-                        "*3\r\n" +
-                        "$3\r\nset\r\n" +
-                        "$3\r\nkey\r\n" +
-                        "$5\r\nvalue\r\n" +
-                        "*3\r\n" +
-                        "$3\r\nset\r\n" +
-                        "$3\r\nkey\r\n" +
-                        "$5\r\nvalue\r\n";
-
-        List<String[]> commands = respSerializer.deseralize(
-                multipleCommands.getBytes(StandardCharsets.UTF_8)
-        );
-
-        for (String[] str : commands) {
-            for (String s : str) {
-                System.out.println(s + " ");
+        for(String[] str : commands){
+            for(String s : str){
+                System.out.println(s+ " ");
             }
         }
-
         assertEquals(2, commands.size());
-
         assertEquals(3, commands.get(0).length);
         assertEquals(3, commands.get(1).length);
 
@@ -63,6 +47,4 @@ class RespSerializerTest {
         assertEquals("key", commands.get(1)[1]);
         assertEquals("value", commands.get(1)[2]);
     }
-
-
 }
