@@ -70,7 +70,7 @@ public class Store {
                 return "$-1\r\n";
             }
 
-            if(!value.expiry.isBefore(now)){
+            if(!value.expiry.isAfter(now)){
                 map.remove(key);
                 return "$-1\r\n";
             }
