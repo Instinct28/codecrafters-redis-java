@@ -27,7 +27,7 @@ class RespSerializerTest {
 
     @Test
     public void testMultipleCommands(){
-        String multipleCommands = "*2\r\n*3\r\n$3\r\nset\r\n$3\r\nkey\r\n$5\r\nvalue\r\n*3\r\n$3\r\nkey\r\n$5\r\nvalue\u0000";
+        String multipleCommands = "*2\r\n*3\r\n$3\r\nset\r\n$3\r\nkey\r\n$5\r\nvalue\r\n*3\r\n$3\r\nkey\r\n$5\r\nvalue\r\n";
         List<String[]> commands = respSerializer.deseralize(multipleCommands.getBytes(StandardCharsets.UTF_8));
 
         for(String[] str : commands){
