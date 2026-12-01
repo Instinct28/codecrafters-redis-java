@@ -33,7 +33,7 @@ public class CommandHandler {
 
     public String get(String[] command){
         try {
-            String key = "";
+            String key = command[1];
             return store.get(key);
         }catch (Exception e){
             return "$-1\r\n";
