@@ -18,6 +18,7 @@ public class RespSerializer {
         return "Hi";
     }
 
+
     public int getParts(char[] dataArr, int i, String[] subArray) {
 
         int j = 0;
@@ -47,11 +48,15 @@ public class RespSerializer {
                 i += 2; // Skip \r\n
 
                 subArray[j++] = part;
+
+            } else {
+                i++; // Prevent infinite loop
             }
         }
 
         return i;
     }
+
 
     public List<String[]> deseralize(byte[] command) {
 
