@@ -125,7 +125,9 @@ public class Store {
         for(int i = values.length - 1; i > 1; i--) {
             lst.add(values[i]);
         }
-        lst.addAll(list.computeIfAbsent(key, k -> new ArrayList<>()));
+        if(list.containsKey(key)){
+            lst.addAll(list.get(key));
+        }
         return lst.size();
     }
 
