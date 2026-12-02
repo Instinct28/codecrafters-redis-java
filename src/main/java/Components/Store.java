@@ -97,14 +97,13 @@ public class Store {
 
     public String[] lrange(String key, int start, int end){
         List<String> lst = list.get(key);
-        if(lst != null || start >= lst.size() || start > end) {
+        if(lst == null || start >= lst.size() || start > end) {
             return lst.toArray(new String[0]);
         }
-        String[] res = new String[Math.min(lst.size(), end) - start];
-        int idx = 0;
-        for(int i = start; i < Math.min(lst.size(), end + 1); i++){
-            res[idx] = lst.get(i);
-            idx++;
+        end = Math.min(lst.size() - 1, end);
+        String[] res = new String[end - start];
+        for(int i = start; i <= end; i++){
+            res[i - start] = lst.get(i);
         }
         return res;
     }
