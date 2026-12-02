@@ -148,10 +148,10 @@ public class Store {
             return new String[0];
         }
         List<String> l = list.get(key);
-        String[] res = new String[l.size() - idx];
+        String[] res = new String[l.size() - idx + 1];
         for(int i = 0; i < idx; i++){
-            res[i] = l.get(0);
-            l.remove(0);
+            res[i] = l.getFirst();
+            l.removeFirst();
         }
         list.replace(key, l);
         return res;
