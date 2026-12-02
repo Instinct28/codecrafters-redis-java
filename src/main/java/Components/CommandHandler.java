@@ -51,7 +51,7 @@ public class CommandHandler {
 
     public String rpush(String[] command){
         String key = command[1];
-        String value = command[2];
-        return ":" + store.rpush(key, value) + "\r\n";
+        String[] values = command;
+        return ":" + store.rpush(key, values) + "\r\n";
     }
 }

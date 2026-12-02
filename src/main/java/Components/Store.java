@@ -87,9 +87,11 @@ public class Store {
         }
     }
 
-    public int rpush(String key, String value){
+    public int rpush(String key, String[] values){
         List<String> lst = list.computeIfAbsent(key, k -> new ArrayList<>());
-        lst.add(value);
+        for(int i = 2; i < values.length; i++) {
+            lst.add(values[i]);
+        }
         return lst.size();
     }
 }
