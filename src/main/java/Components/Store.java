@@ -126,7 +126,8 @@ public class Store {
             lst.add(values[i]);
         }
         if(list.containsKey(key)){
-            List<String> l = l.addAll(lst);
+            List<String> l = new ArrayList<>();
+            l.addAll(lst);
             l.addAll(list.get(key));
             list.replace(key, l);
         } else {
