@@ -136,4 +136,11 @@ public class Store {
         return list.get(key).size();
     }
 
+    public int llen(String key){
+        if(list.containsKey(key)){
+            return list.get(key).size();
+        }
+        return 0;
+    }
+
 }

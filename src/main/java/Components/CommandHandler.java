@@ -80,4 +80,9 @@ public class CommandHandler {
         return ":" + store.lpush(key, values) + "\r\n";
     }
 
+    public String llen(String[] command){
+        String key = command[1];
+        return ":" + store.llen(key) + "\r\n";
+    }
+
 }
