@@ -89,9 +89,6 @@ public class CommandHandler {
         String key = command[1];
         int idx = Integer.parseInt(command[2]);
         String[] res = store.lpop(key, idx);
-        if(res.length == 0){
-            return "$-1\r\n";
-        }
         StringBuilder strBuilder = new StringBuilder();
         strBuilder.append("*").append(res.length).append("\r\n");
         for(String s : res) {
