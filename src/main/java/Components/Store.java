@@ -94,4 +94,18 @@ public class Store {
         }
         return lst.size();
     }
+
+    public String[] lrange(String key, int start, int end){
+        List<String> lst = list.get(key);
+        if(lst != null || start >= lst.size() || start > end) {
+            return lst.toArray(new String[0]);
+        }
+        String[] res = new String[Math.min(lst.size(), end) - start];
+        int idx = 0;
+        for(int i = start; i < Math.min(lst.size(), end + 1); i++){
+            res[idx] = lst.get(i);
+            idx++;
+        }
+        return res;
+    }
 }

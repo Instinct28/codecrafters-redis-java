@@ -54,4 +54,16 @@ public class CommandHandler {
         String[] values = command;
         return ":" + store.rpush(key, values) + "\r\n";
     }
+
+    public String lrange(String[] command){
+        String key = command[1];
+        int start = Integer.parseInt(command[2]);
+        int end = Integer.parseInt(command[3]);
+        String[] result = store.lrange(key, start, end);
+        String respBody = "*" + result.length + "\r\n";
+        for(int i = 0; i < result.length; i++){
+            respBody += "$" + result[i].length() + "\r\n" + result[i] + "\r\n";
+        }
+        return respBody;
+    }
 }
