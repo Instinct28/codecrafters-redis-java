@@ -127,6 +127,8 @@ public class Store {
         }
         if(list.containsKey(key)){
             lst.addAll(list.get(key));
+        } else {
+            list.put(key, lst);
         }
         return lst.size();
     }
