@@ -119,4 +119,13 @@ public class Store {
         }
         return res;
     }
+
+    public int lpush(String key, String[] values){
+        List<String> lst = list.computeIfAbsent(key, k -> new ArrayList<>());
+        for(int i = values.length - 1; i >= 0; i--) {
+            lst.add(values[i]);
+        }
+        return lst.size();
+    }
+
 }

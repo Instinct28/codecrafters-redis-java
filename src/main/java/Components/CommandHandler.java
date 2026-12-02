@@ -73,4 +73,11 @@ public class CommandHandler {
 
         return respBody.toString();
     }
+
+    public String lpush(String[] command){
+        String key = command[1];
+        String[] values = command;
+        return ":" + store.lpush(key, values) + "\r\n";
+    }
+
 }

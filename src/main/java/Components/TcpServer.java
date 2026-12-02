@@ -112,6 +112,9 @@ public class TcpServer {
              case "LRANGE":
                  res = commandHandler.lrange(command);
                  break;
+             case "LPUSH":
+                 res = commandHandler.lpush(command);
+                 break;
          }
         if (res != null && !res.isEmpty()) {
             client.outputStream.write(res.getBytes(StandardCharsets.UTF_8));
