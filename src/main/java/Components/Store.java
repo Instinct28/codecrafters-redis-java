@@ -122,7 +122,7 @@ public class Store {
 
     public int lpush(String key, String[] values){
         List<String> lst = list.computeIfAbsent(key, k -> new ArrayList<>());
-        for(int i = values.length - 1; i >= 0; i--) {
+        for(int i = values.length - 1; i > 1; i--) {
             lst.add(values[i]);
         }
         return lst.size();
