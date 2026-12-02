@@ -106,6 +106,9 @@ public class TcpServer {
              case "GET":
                  res = commandHandler.get(command);
                  break;
+             case "RPUSH":
+                 res = commandHandler.addInList(command);
+                 break;
          }
         if (res != null && !res.isEmpty()) {
             client.outputStream.write(res.getBytes(StandardCharsets.UTF_8));

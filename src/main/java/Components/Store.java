@@ -6,6 +6,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -14,11 +16,14 @@ public class Store {
 
     public ConcurrentHashMap<String, Value> map;
 
+    public ConcurrentHashMap<String, List<String>> list;
+
     @Autowired
     public RespSerializer respSerializer;
 
     public Store() {
         map = new ConcurrentHashMap<>();
+        list = new ConcurrentHashMap<>();
     }
 
     public Set<String> getKeys() {
@@ -80,5 +85,11 @@ public class Store {
         } catch (Exception e) {
             return "$-1\r\n";
         }
+    }
+
+    public int rpush(String key, String value){
+        List<String> lst = list.computeIfAbsent(key, k -> new ArrayList<>());
+        lst.add(value);
+        return lst.size();
     }
 }

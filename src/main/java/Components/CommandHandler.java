@@ -48,4 +48,10 @@ public class CommandHandler {
             return "$-1\r\n";
         }
     }
+
+    public String rpush(String[] command){
+        String key = command[1];
+        String value = command[2];
+        return ":" + store.rpush(key, value) + "\r\n";
+    }
 }
