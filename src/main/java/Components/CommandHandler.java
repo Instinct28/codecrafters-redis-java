@@ -85,4 +85,13 @@ public class CommandHandler {
         return ":" + store.llen(key) + "\r\n";
     }
 
+    public String lpop(String[] command){
+        String key = command[1];
+        String res = store.lpop(key);
+        if(res == ""){
+            return "$-1\r\n";
+        }
+        return "$" + res + "\r\n";
+    }
+
 }

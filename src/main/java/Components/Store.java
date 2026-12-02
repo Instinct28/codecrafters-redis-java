@@ -143,4 +143,14 @@ public class Store {
         return 0;
     }
 
+    public String lpop(String key){
+        if(!list.containsKey(key) || list.get(key).isEmpty()){
+            return "";
+        }
+        List<String> l = list.get(key);
+        String str = l.remove(0);
+        list.replace(key, l);
+        return str;
+    }
+
 }

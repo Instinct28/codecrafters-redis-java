@@ -118,6 +118,9 @@ public class TcpServer {
              case "LLEN":
                  res = commandHandler.llen(command);
                  break;
+             case "LPOP":
+                 res = commandHandler.lpop(command);
+                 break;
          }
         if (res != null && !res.isEmpty()) {
             client.outputStream.write(res.getBytes(StandardCharsets.UTF_8));
