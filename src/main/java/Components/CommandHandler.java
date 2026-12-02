@@ -87,7 +87,7 @@ public class CommandHandler {
 
     public String lpop(String[] command){
         String key = command[1];
-        int idx = Integer.parseInt(command[2]);
+        int idx = command.length > 2 ? Integer.parseInt(command[2]) : 0;
         String[] res = store.lpop(key, idx);
         StringBuilder strBuilder = new StringBuilder();
         strBuilder.append("*").append(res.length).append("\r\n");
