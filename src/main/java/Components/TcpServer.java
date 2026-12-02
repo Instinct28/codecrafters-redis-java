@@ -107,7 +107,7 @@ public class TcpServer {
                  res = commandHandler.get(command);
                  break;
              case "RPUSH":
-                 res = commandHandler.addInList(command);
+                 res = commandHandler.rpush(command);
                  break;
          }
         if (res != null && !res.isEmpty()) {
