@@ -133,7 +133,7 @@ public class Store {
         } else {
             list.put(key, lst);
         }
-        return lst.size();
+        return list.get(key).size();
     }
 
 }
