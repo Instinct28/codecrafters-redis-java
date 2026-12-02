@@ -91,7 +91,7 @@ public class CommandHandler {
         if(res == ""){
             return "$-1\r\n";
         }
-        return "$" + res + "\r\n";
+        return "$" + res.length() + "\r\n" + res + "\r\n";
     }
 
 }
