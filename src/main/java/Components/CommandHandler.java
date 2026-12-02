@@ -93,6 +93,7 @@ public class CommandHandler {
             return "$-1\r\n";
         }
         StringBuilder strBuilder = new StringBuilder();
+        strBuilder.append("*").append(res.length).append("\r\n");
         for(String s : res) {
              strBuilder.append("$").append(s.length()).append("\r\n").append(s).append("\r\n");
         }
