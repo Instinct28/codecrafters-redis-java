@@ -143,14 +143,17 @@ public class Store {
         return 0;
     }
 
-    public String lpop(String key){
+    public String[] lpop(String key, int idx){
         if(!list.containsKey(key) || list.get(key).isEmpty()){
-            return "";
+            return new String[0];
         }
         List<String> l = list.get(key);
-        String str = l.remove(0);
+        String[] res = new String[l.size() - idx];
+        for(int i = 0; i < idx; i++){
+            res[i] = l.remove(0);
+        }
         list.replace(key, l);
-        return str;
+        return res;
     }
 
 }

@@ -87,11 +87,16 @@ public class CommandHandler {
 
     public String lpop(String[] command){
         String key = command[1];
-        String res = store.lpop(key);
-        if(res == ""){
+        int idx = Integer.parseInt(command[2]);
+        String[] res = store.lpop(key, idx);
+        if(res.length == 0){
             return "$-1\r\n";
         }
-        return "$" + res.length() + "\r\n" + res + "\r\n";
+        StringBuilder strBuilder = new StringBuilder();
+        for(String s : res) {
+             strBuilder.append("$").append(s.length()).append("\r\n").append(s).append("\r\n");
+        }
+        return strBuilder.toString();
     }
 
 }
