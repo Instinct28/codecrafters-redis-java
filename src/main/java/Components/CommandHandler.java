@@ -112,7 +112,7 @@ public class CommandHandler {
         String key = command[1];
         int expiry = Integer.parseInt(command[2]);
         String[] res = store.blpop(key, client);
-        if(res.length == 0){
+        if(res[2].isEmpty()){
             return "*-1\r\n";
         }
         StringBuilder str = new StringBuilder();
