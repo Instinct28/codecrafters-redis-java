@@ -176,8 +176,8 @@ public class Store {
         boolean b = queue.computeIfAbsent(key, k -> new LinkedBlockingQueue<>()).offer(client);
         String[] res = new String[2];
         res[0] = key;
+        Client c = queue.get(key).poll();
         while(true){
-            Client c = queue.get(key).poll();
             if(list.get(key) != null){
                 res[1] = lpop(key);
                 return res;
