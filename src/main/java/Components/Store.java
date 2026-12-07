@@ -148,7 +148,7 @@ public class Store {
             return "";
         }
         List<String> l = list.get(key);
-        String str = l.removeFirst();
+        String str = l.remove(0);
         list.replace(key, l);
         return str;
     }
