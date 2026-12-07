@@ -108,4 +108,19 @@ public class CommandHandler {
         return str.toString();
     }
 
+    public String blpop(String[] command, Client client){
+        String key = command[1];
+        int expiry = Integer.parseInt(command[2]);
+        String[] res = store.blpop(key, client);
+        if(res.length == 0){
+            return "*-1\r\n";
+        }
+        StringBuilder str = new StringBuilder();
+        str.append("*").append(res.length).append("\r\n");
+        for(String s : res) {
+            str.append("$").append(s.length()).append("\r\n").append(s).append("\r\n");
+        }
+        return str.toString();
+    }
+
 }

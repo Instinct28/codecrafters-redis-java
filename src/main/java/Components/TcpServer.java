@@ -121,6 +121,9 @@ public class TcpServer {
              case "LPOP":
                  res = commandHandler.lpop(command);
                  break;
+             case "BLPOP":
+                 res = commandHandler.blpop(command, client);
+                 break;
          }
         if (res != null && !res.isEmpty()) {
             client.outputStream.write(res.getBytes(StandardCharsets.UTF_8));

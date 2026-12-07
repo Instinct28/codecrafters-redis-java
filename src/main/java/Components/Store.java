@@ -9,7 +9,10 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.LinkedBlockingQueue;
 
 @Component
 public class Store {
@@ -18,12 +21,15 @@ public class Store {
 
     public ConcurrentHashMap<String, List<String>> list;
 
+    public ConcurrentHashMap<String, BlockingQueue<Client>> queue;
+
     @Autowired
     public RespSerializer respSerializer;
 
     public Store() {
         map = new ConcurrentHashMap<>();
         list = new ConcurrentHashMap<>();
+        queue = new ConcurrentHashMap<>();
     }
 
     public Set<String> getKeys() {
@@ -164,6 +170,19 @@ public class Store {
         }
         list.replace(key, l);
         return str;
+    }
+
+    public String[] blpop(String key, Client client){
+        boolean b = queue.computeIfAbsent(key, k -> new LinkedBlockingQueue<>()).offer(client);
+        String[] res = new String[2];
+        res[1] = key;
+        while(true){
+            Client c = queue.get(key).poll();
+            if(c != null){
+                res[2] = lpop(key);
+                return res;
+            }
+        }
     }
 
 }
