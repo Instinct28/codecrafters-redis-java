@@ -148,7 +148,20 @@ public class Store {
             return "";
         }
         List<String> l = list.get(key);
-        String str = l.remove(0);
+        String str = l.removeFirst();
+        list.replace(key, l);
+        return str;
+    }
+
+    public String[] lpop(String key, int idx){
+        if(!list.containsKey(key) || list.get(key).isEmpty()){
+            return new String[0];
+        }
+        List<String> l = list.get(key);
+        String[] str = new String[idx];
+        for(int i = 0; i < idx; i++){
+            str[i] = l.removeFirst();
+        }
         list.replace(key, l);
         return str;
     }
