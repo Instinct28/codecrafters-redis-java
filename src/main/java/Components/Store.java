@@ -175,11 +175,11 @@ public class Store {
     public String[] blpop(String key, Client client){
         boolean b = queue.computeIfAbsent(key, k -> new LinkedBlockingQueue<>()).offer(client);
         String[] res = new String[2];
-        res[1] = key;
+        res[0] = key;
         while(true){
             Client c = queue.get(key).poll();
             if(list.get(key) != null){
-                res[2] = lpop(key);
+                res[1] = lpop(key);
                 return res;
             }
         }
