@@ -172,7 +172,7 @@ public class Store {
         return str;
     }
 
-    public String[] blpop(String key, Client client){
+    public String[] blpop(String key, Client client) throws InterruptedException {
         boolean b = queue.computeIfAbsent(key, k -> new LinkedBlockingQueue<>()).offer(client);
         String[] res = new String[2];
         res[0] = key;
@@ -181,6 +181,8 @@ public class Store {
             if(list.get(key) != null && c == client){
                 res[1] = lpop(key);
                 return res;
+            } else {
+                wait();
             }
         }
     }
