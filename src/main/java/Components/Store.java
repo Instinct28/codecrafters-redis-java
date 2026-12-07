@@ -178,7 +178,7 @@ public class Store {
         res[1] = key;
         while(true){
             Client c = queue.get(key).poll();
-            if(c != null){
+            if(list.get(key) != null){
                 res[2] = lpop(key);
                 return res;
             }
